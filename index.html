@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GST Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-pill">
+        <span class="logo-icon">₹</span>
+        <span>GST Pro</span>
+      </div>
+      <h1 class="main-title">GST Calculator</h1>
+      <p class="subtitle">Instant, accurate GST computation for India</p>
+    </header>
+
+    <!-- Main Card -->
+    <div class="card">
+
+      <!-- Input Section -->
+      <div class="inputs-grid">
+
+        <div class="field-group">
+          <label for="amount">Base Amount</label>
+          <div class="input-wrap">
+            <span class="prefix">₹</span>
+            <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="gstRate">GST Rate</label>
+          <div class="input-wrap">
+            <input type="number" id="gstRate" placeholder="Enter GST %" min="0" max="100" step="0.01" />
+            <span class="suffix">%</span>
+          </div>
+          <!-- Quick Select Buttons -->
+          <div class="quick-btns">
+            <span class="quick-label">Quick select:</span>
+            <button class="qbtn" data-val="0">0%</button>
+            <button class="qbtn" data-val="5">5%</button>
+            <button class="qbtn" data-val="12">12%</button>
+            <button class="qbtn" data-val="18">18%</button>
+            <button class="qbtn" data-val="28">28%</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- GST Type Toggle -->
+      <div class="toggle-section">
+        <span class="toggle-label">Calculation Mode:</span>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="addGst">Add GST</button>
+          <button class="toggle-btn" id="removeGst">Remove GST</button>
+        </div>
+      </div>
+
+      <!-- Calculate Button -->
+      <button class="calc-btn" id="calcBtn">
+        <span class="btn-text">Calculate GST</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <!-- Results Section -->
+      <div class="results" id="results">
+
+        <div class="results-header">
+          <span class="results-title">Breakdown</span>
+          <button class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="results-grid">
+
+          <div class="result-card base">
+            <div class="result-icon">💰</div>
+            <div class="result-info">
+              <span class="result-label">Base Amount</span>
+              <span class="result-value" id="resBase">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="result-card gst-card">
+            <div class="result-icon">📊</div>
+            <div class="result-info">
+              <span class="result-label">GST Amount</span>
+              <span class="result-value" id="resGst">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="result-card cgst-card">
+            <div class="result-icon">🏛️</div>
+            <div class="result-info">
+              <span class="result-label">CGST (50%)</span>
+              <span class="result-value" id="resCgst">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="result-card sgst-card">
+            <div class="result-icon">🏷️</div>
+            <div class="result-info">
+              <span class="result-label">SGST (50%)</span>
+              <span class="result-value" id="resSgst">₹0.00</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Total Highlight -->
+        <div class="total-box">
+          <div class="total-left">
+            <span class="total-label" id="totalLabel">Total Amount (incl. GST)</span>
+            <span class="total-sub" id="totalSub">Base + GST</span>
+          </div>
+          <div class="total-right">
+            <span class="total-amount" id="resTotal">₹0.00</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-info">
+        <p class="footer-name">Made with ❤️ by <strong>Your Name</strong></p>
+        <p class="footer-email">📧 <a href="mailto:your@email.com">your@email.com</a></p>
+      </div>
+      <button class="hero-btn" onclick="window.open('https://digitalheroesco.com', '_blank')">
+        <span class="hero-btn-glow"></span>
+        <span class="hero-btn-text">Built for Digital Heroes</span>
+        <span class="hero-btn-icon">⚡</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
